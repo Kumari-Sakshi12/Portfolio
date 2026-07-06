@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full web development project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>Portfolio</h1></div>
+    <nav>
+        <a href="#home" onclick="showPage('home')">Home</a>
+        <a href="#about" onclick="showPage('about')">About</a>
+        <a href="#project" onclick="showPage('project')">Projects</a>
+        <a href="#todo" onclick="showPage('todo')">To-Do</a>
+        <a href="#products" onclick="showPage('products')">Products</a>
+        <a href="#contact" onclick="showPage('contact')">Contact</a>
+    </nav>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="card">
+            <h2>Welcome to My Portfolio</h2>
+            <h1>Kumari Sakshi</h1>
+            <h2>b.tech student | Web Developer</h2>
+            <p>
+                Passionate web developer with a strong interest in creating responsive, modern and user-friendly website.
+                Skilled in HTML, CSS, JavaScript, and currently exploring React and Node.js to enhance my full-stack development capabilities.
+            </p>
+        </div>
+    </section>
+
+    <section id="about" class="page">
+        <div class="card">
+            <h2>About Me</h2>
+            <p>
+                I am a passionate beginner Web Developer.<br>
+                I am well-versed in HTML, CSS, and JavaScript, and currently sharpening my skills in React and Node.js to become a Full-Stack developer.
+                I am always eager to learn new technologies and improve my programming skills.
+            </p>
+        </div>
+        <div class="card">
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML5, CSS3, JavaScript (ES6+)</li>
+                <li>Responsive Web Design</li>
+                <li>React.js & Node.js (in progress)</li>
+                <li>API Integration & Data Handling</li>
+                <li>Version Control with Git & GitHub</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="project" class="page">
+        <div class="card">
+            <h2>Projects</h2>
+            <div class="project-grid">
+                <div class="project-item">
+                    <h3>Calculator</h3>
+                    <p>A responsive calculator built using HTML, CSS, and JavaScript for basic arithmetic operations.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Product Landing Page</h3>
+                    <p>A responsive product landing page built using HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Weather App</h3>    
+                    <p>A weather application built using HTML, CSS, and JavaScript that fetches real-time weather data.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Quiz App</h3>   
+                    <p>A quiz application built using HTML, CSS, and JavaScript that tracks scores.</p>
+                </div>
+            </div>
+        </div>
+    </section>  
+    
+    <section id="todo" class="page">
+        <div class="card">
+            <h2>Dynamic To-Do List</h2>
+            <div class="todo-box">
+                <input type="text" id="taskInput" placeholder="Enter Task...">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+            <ul id="taskList"></ul>
+            <div class="counters">
+                <h3>Total Tasks: <span id="totalCounter">0</span></h3>
+                <h3>Completed Tasks: <span id="completedCounter">0</span></h3>
+                <h3>Incomplete Tasks: <span id="incompleteCounter">0</span></h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="page">
+        <div class="card">
+            <h2>Our Products</h2>
+            <div class="filter-box">
+                <select id="categoryFilter" onchange="filterAndSortProducts()">
+                    <option value="all">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mobile">Mobile</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Wearable">Wearable</option>
+                    <option value="Photography">Photography</option>
+                </select>
+
+                <select id="priceFilter" onchange="filterAndSortProducts()">
+                    <option value="all">All Prices</option>
+                    <option value="5000">Below ₹5000</option>
+                    <option value="20000">Below ₹20000</option>
+                    <option value="50000">Below ₹50000</option>
+                </select>
+
+                <select id="sortFilter" onchange="filterAndSortProducts()">
+                    <option value="default">Sort by Rating</option>
+                    <option value="high">Highest Rating</option>
+                    <option value="low">Lowest Rating</option>
+                </select>
+            </div>
+
+            <div class="product-container">
+                <div class="product-card" data-category="Electronics" data-price="50000" data-rating="4.5">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400" alt="Laptop">
+                    <h3>Laptop</h3>
+                    <p><b>Category:</b> Electronics</p>
+                    <p class="price">₹50,000</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.5)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+
+                <div class="product-card" data-category="Mobile" data-price="20000" data-rating="5.0">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="Smartphone">
+                    <h3>Smartphone</h3>
+                    <p><b>Category:</b> Mobile</p>
+                    <p class="price">₹20,000</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ (5.0)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+
+                <div class="product-card" data-category="Accessories" data-price="2000" data-rating="4.3">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+                    <h3>Headphones</h3>
+                    <p><b>Category:</b> Accessories</p>
+                    <p class="price">₹2,000</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.3)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+
+                <div class="product-card" data-category="Wearable" data-price="4999" data-rating="4.4">
+                    <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400" alt="Smart Watch">
+                    <h3>Smart Watch</h3>
+                    <p><b>Category:</b> Wearable</p>
+                    <p class="price">₹4,999</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.4)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+
+                <div class="product-card" data-category="Photography" data-price="35000" data-rating="4.8">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400" alt="Camera">
+                    <h3>Camera</h3>
+                    <p><b>Category:</b> Photography</p>
+                    <p class="price">₹35,000</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ (4.8)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+
+                <div class="product-card" data-category="Accessories" data-price="1500" data-rating="4.2">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400" alt="Keyboard">
+                    <h3>Keyboard</h3>
+                    <p><b>Category:</b> Accessories</p>
+                    <p class="price">₹1,500</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.2)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+                <div class="product-card" data-category="Electronics" data-price="30000" data-rating="4.6">
+                    <img src="https://images.unsplash.com/photo-1623126908029-58cb08a2b272?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dGFibGV0fGVufDB8fDB8fHww" alt="Tablet">
+                    <h3>Tablet</h3>
+                    <p><b>Category:</b> Electronics</p>
+                    <p class="price">₹30,000</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.6)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+                <div class="product-card" data-category="Mobile" data-price="15000" data-rating="4.1">
+                    <img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBob25lfGVufDB8fDB8fHww" alt="Feature Phone">
+                    <h3>Feature Phone</h3>
+                    <p><b>Category:</b> Mobile</p>
+                    <p class="price">₹15,000</p>
+                    <p class="rating">⭐⭐⭐⭐☆ (4.1)</p>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+                <div class="product-card" data-category="Photography" data-price="45000" data-rating="4.9">
+                    <img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHNsciUyMGNhbWVyYXxlbnwwfHwwfHx8MA%3D%3D" alt="DSLR Camera">
+                    <h3>DSLR Camera</h3>
+                    <p><b>Category:</b> Photography</p>
+                    <p class="price">₹45,000</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ (4.9)</p>
+                    <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Product Name</h2>
+            <p id="modalPrice">Price: ₹0</p>
+            <p>Are you sure you want to proceed with this purchase?</p>
+            <button class="confirm-btn" onclick="confirmPurchase()">Confirm Order</button>
+        </div>
+    </div>
+
+    <section id="contact" class="page">
+        <div class="card">
+            <h2>Contact Me</h2>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button class="submit" type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
