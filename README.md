@@ -71,10 +71,6 @@ Portfolio/
 
 1. Download or clone this repository.
 
-```
-git clone https://github.com/your-username/portfolio-website.git
-```
-
 2. Open the project folder.
 
 3. Double-click `index.html`
